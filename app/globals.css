@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   CSS Variables (Design Tokens)
+   ========================= */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+}
+
+/* Optional: Dark mode */
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 48%;
+
+  --primary: 224.3 76.3% 48%;
+  --primary-foreground: 210 40% 98%;
+}
+
+/* =========================
+   Base Styles
+   ========================= */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* =========================
+   Example Utility Classes
+   ========================= */
+@layer components {
+  .input {
+    @apply border border-input bg-background px-3 py-2 rounded-md;
+  }
+
+  .card {
+    @apply bg-background border border-border rounded-lg p-4 shadow-sm;
+  }
+
+  .button {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-md;
+  }
+}
+
+/* =========================
+   FIX for outline opacity
+   ========================= */
+
+/* ❌ DON'T DO THIS:
+   @apply outline-ring/50;
+*/
+
+/* ✅ Do this instead */
+.outline-soft {
+  @apply outline outline-ring;
+  outline-color: hsl(var(--ring) / 0.5);
+}
